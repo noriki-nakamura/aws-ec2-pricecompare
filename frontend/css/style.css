@@ -1,0 +1,463 @@
+/* ==========================================================================
+   EC2 Price Compare - Responsive Stylesheet
+   3-stage breakpoints: Desktop (≥1024px), Tablet (768px-1024px), Mobile (<768px)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-primary: #0f172a;
+  --color-primary-light: #1e293b;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-dark: #cbd5e1;
+  --color-text: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-text: #991b1b;
+  --color-info-bg: #eff6ff;
+  --color-info-border: #bfdbfe;
+  --color-info-text: #1e40af;
+  --color-table-header-bg: #f1f5f9;
+  --color-table-row-hover: #f8fafc;
+  --color-table-row-alt: #f9fafb;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  /* Borders */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+  /* Tap target */
+  --min-tap-target: 44px;
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Site Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  padding: var(--space-lg) var(--space-xl);
+  text-align: center;
+}
+
+.site-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.site-description {
+  font-size: var(--font-size-base);
+  color: var(--color-border);
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   Main Content
+   -------------------------------------------------------------------------- */
+.main-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Filter Section
+   -------------------------------------------------------------------------- */
+.filter-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.filter-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.filter-group select,
+.filter-group input[type="search"] {
+  min-height: var(--min-tap-target);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+.filter-group select:focus,
+.filter-group input[type="search"]:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.filter-actions {
+  justify-content: flex-end;
+}
+
+.filter-actions button {
+  min-height: var(--min-tap-target);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.filter-actions button:hover {
+  background-color: var(--color-bg);
+  border-color: var(--color-text-muted);
+}
+
+.filter-actions button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Data Info
+   -------------------------------------------------------------------------- */
+.data-info {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Error Container
+   -------------------------------------------------------------------------- */
+.error-container {
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.error-container .error-message {
+  color: var(--color-error-text);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   No Results
+   -------------------------------------------------------------------------- */
+.no-results {
+  background-color: var(--color-info-bg);
+  border: 1px solid var(--color-info-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  color: var(--color-info-text);
+}
+
+/* --------------------------------------------------------------------------
+   Table Container
+   -------------------------------------------------------------------------- */
+.table-container {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.table-scroll-wrapper {
+  overflow-x: visible;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.pricing-table thead {
+  background-color: var(--color-table-header-bg);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.pricing-table th {
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.pricing-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.pricing-table tbody tr:nth-child(even) {
+  background-color: var(--color-table-row-alt);
+}
+
+.pricing-table tbody tr:hover {
+  background-color: var(--color-table-row-hover);
+}
+
+/* Sort Button */
+.sort-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: var(--min-tap-target);
+  padding: var(--space-sm) var(--space-md);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.sort-button:hover {
+  color: var(--color-accent);
+}
+
+.sort-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.sort-indicator {
+  font-size: var(--font-size-xs);
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Site Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-primary-light);
+  color: var(--color-border);
+  padding: var(--space-xl);
+  margin-top: var(--space-2xl);
+}
+
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-content p {
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.footer-content p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-source {
+  font-weight: 500;
+}
+
+.footer-updated {
+  color: var(--color-text-muted);
+}
+
+.footer-attribution small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Hidden attribute support
+   -------------------------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   DESKTOP (≥1024px)
+   Default styles above apply to desktop. Filter grid uses auto-fit to display
+   all filters in a single row when space allows.
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .filter-section {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .filter-actions {
+    align-self: end;
+  }
+}
+
+/* ==========================================================================
+   TABLET (768px - 1024px)
+   Filters wrap to 2 columns. Table remains fully visible.
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-content {
+    padding: var(--space-lg);
+  }
+
+  .filter-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-actions {
+    grid-column: span 2;
+    justify-content: flex-start;
+  }
+
+  .filter-actions button {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   MOBILE (<768px)
+   Filters stack vertically. Table is horizontally scrollable.
+   All interactive elements have minimum 44px tap target.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .site-header {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .site-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .main-content {
+    padding: var(--space-md);
+  }
+
+  /* Filters: single column */
+  .filter-section {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+  }
+
+  .filter-actions {
+    justify-content: stretch;
+  }
+
+  .filter-actions button {
+    width: 100%;
+  }
+
+  /* Table: horizontal scroll */
+  .table-scroll-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pricing-table {
+    min-width: 600px;
+  }
+
+  /* Ensure tap targets on mobile */
+  .filter-group select,
+  .filter-group input[type="search"],
+  .filter-actions button,
+  .sort-button {
+    min-height: var(--min-tap-target);
+  }
+
+  .pricing-table td {
+    padding: var(--space-md);
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

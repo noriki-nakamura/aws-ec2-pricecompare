@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EC2 インスタンスタイプの料金比較サイト - AWS の最新価格データを元にコスト効率の良いインスタンスを素早く見つけられます">
+  <title>EC2 Price Compare</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">EC2 Price Compare</h1>
+    <p class="site-description">EC2 インスタンスタイプの料金を比較</p>
+  </header>
+
+  <main class="main-content">
+    <section class="filter-section" aria-label="フィルタ条件">
+      <div class="filter-group">
+        <label for="region-filter">リージョン</label>
+        <select id="region-filter" aria-label="リージョンで絞り込み">
+          <option value="">すべてのリージョン</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="os-filter">OS</label>
+        <select id="os-filter" aria-label="OS 種別で絞り込み">
+          <option value="">すべての OS</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="family-filter">インスタンスファミリー</label>
+        <select id="family-filter" aria-label="インスタンスファミリーで絞り込み">
+          <option value="">すべてのファミリー</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="search-input">検索</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="インスタンスタイプ名で検索"
+          aria-label="インスタンスタイプ名で検索"
+        >
+      </div>
+
+      <div class="filter-group filter-actions">
+        <button type="button" id="reset-filters" aria-label="フィルタ条件をリセット">
+          リセット
+        </button>
+      </div>
+    </section>
+
+    <section class="data-info" aria-label="データ情報">
+      <p id="last-updated">最終更新: <time datetime="">--</time></p>
+    </section>
+
+    <div id="error-container" class="error-container" role="alert" aria-live="polite" hidden>
+      <p class="error-message">データを取得できませんでした。</p>
+    </div>
+
+    <div id="no-results" class="no-results" role="status" aria-live="polite" hidden>
+      <p>該当する結果がありません。</p>
+    </div>
+
+    <section id="table-container" class="table-container" aria-label="料金テーブル">
+      <div class="table-scroll-wrapper">
+        <table id="pricing-table" class="pricing-table">
+          <thead>
+            <tr>
+              <th scope="col" data-sort-column="instanceType" aria-sort="none" role="columnheader">
+                <button type="button" class="sort-button" aria-label="インスタンスタイプでソート">
+                  インスタンスタイプ
+                  <span class="sort-indicator" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-sort-column="vcpu" aria-sort="none" role="columnheader">
+                <button type="button" class="sort-button" aria-label="vCPU でソート">
+                  vCPU
+                  <span class="sort-indicator" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-sort-column="memory" aria-sort="none" role="columnheader">
+                <button type="button" class="sort-button" aria-label="メモリでソート">
+                  メモリ (GiB)
+                  <span class="sort-indicator" aria-hidden="true"></span>
+                </button>
+              </th>
+              <th scope="col" data-sort-column="pricePerHour" aria-sort="ascending" role="columnheader">
+                <button type="button" class="sort-button" aria-label="料金でソート">
+                  料金 (USD/時)
+                  <span class="sort-indicator" aria-hidden="true"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- データは JavaScript で動的に挿入される -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-source">データソース: AWS Bulk Pricing API</p>
+      <p id="footer-updated" class="footer-updated">最終取得日時: --</p>
+      <p class="footer-attribution">
+        <small>料金データは AWS が公開する公式 Bulk Pricing API から取得しています。</small>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

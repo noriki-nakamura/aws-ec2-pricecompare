@@ -1,0 +1,15 @@
+{
+  "name": "ec2-price-compare",
+  "version": "1.0.0",
+  "description": "EC2 インスタンスタイプ料金比較 Web サイト - フロントエンドテスト",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "fast-check": "^4.1.1",
+    "jsdom": "^29.1.1",
+    "vitest": "^3.2.1"
+  }
+}

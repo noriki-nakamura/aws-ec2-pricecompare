@@ -1,0 +1,22 @@
+[project]
+name = "ec2-price-compare"
+version = "0.1.0"
+description = "EC2 インスタンスタイプの料金比較ユーティリティ - Data Pipeline"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "hypothesis",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/backend"]
+pythonpath = ["lambda"]
+
+[tool.hypothesis]
+max_examples = 100
